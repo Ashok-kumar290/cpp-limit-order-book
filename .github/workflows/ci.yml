@@ -1,0 +1,29 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install dependencies
+        run: sudo apt-get update && sudo apt-get install -y cmake ninja-build build-essential
+      - name: Validate project
+        run: BENCH_ORDERS=10000 BENCH_RUNS=2 bash scripts/validate_all.sh
+      - name: Upload evidence reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: validation-reports
+          path: reports/
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build Docker image
+        run: docker build -t cpp-limit-order-book .
+      - name: Smoke Docker CLI
+        run: docker run --rm cpp-limit-order-book book-summary data/multi_symbol_orders.csv

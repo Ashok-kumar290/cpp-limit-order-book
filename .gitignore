@@ -1,0 +1,30 @@
+# Build outputs
+build/
+build-release/
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+CTestTestfile.cmake
+Makefile
+*.o
+*.a
+*.so
+*.dylib
+*.dll
+*.exe
+
+# Generated evidence
+reports/
+
+# Local/editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+
+# Python/local envs
+.venv/
+__pycache__/
+*.pyc

@@ -1,0 +1,14 @@
+build/
+build-release/
+reports/
+.git/
+.github/
+.venv/
+__pycache__/
+*.o
+*.a
+*.so
+*.dylib
+*.dll
+*.exe
+.DS_Store
